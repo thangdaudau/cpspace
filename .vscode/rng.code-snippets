@@ -1,0 +1,11 @@
+{
+	"CP": {
+		"prefix": "rng",
+		"body": [
+			"std::mt19937_64 rng((unsigned int) std::chrono::steady_clock::now().time_since_epoch().count());",
+			"",
+			""
+		],
+		"description": "CP"
+	}
+}

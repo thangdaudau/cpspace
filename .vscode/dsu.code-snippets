@@ -1,0 +1,37 @@
+{
+	"CP": {
+		"prefix": "dsu",
+		"body": [
+			"class dsu {",
+			"  public:",
+			"    int n;",
+			"    vector<int> p;",
+			"    vector<int> sz;",
+			"    ",
+			"    dsu(int _n) : n(_n) {",
+			"      sz.resize(n, 1);",
+			"      p.resize(n);",
+			"      iota(p.begin(), p.end(), 0);",
+			"    }",
+			"    ",
+			"    int find(int u) {",
+			"      return u == p[u] ? u : p[u] = find(p[u]);",
+			"    }",
+			"    ",
+			"    bool unite(int u, int v) {",
+			"      u = find(u);",
+			"      v = find(v);",
+			"      if (u == v) {",
+			"        return false;",
+			"      }",
+			"      sz[v] += sz[u];",
+			"      p[u] = v;",
+			"      return true;",
+			"    }",
+			"};",
+			"",
+			""
+		],
+		"description": "CP"
+	}
+}

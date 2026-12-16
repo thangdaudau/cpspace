@@ -1,0 +1,41 @@
+{
+	"CP": {
+		"prefix": "shortest_path",
+		"body": [
+			"template<typename T>",
+			"vector<T> shortest_path(const digraph<T>& g, int src) {",
+			"  const T inf = numeric_limits<T>::max() / 2;",
+			"  vector<bool> mark(g.n);",
+			"  vector<int> cnt(g.n);",
+			"  vector<T> dist(g.n, inf);",
+			"  queue<int> q;",
+			"  dist[src] = 0;",
+			"  mark[src] = true;",
+			"  q.push(src);",
+			"  while (!q.empty()) {",
+			"    int u = q.front();",
+			"    q.pop();",
+			"    mark[u] = false;",
+			"    for (const int& id : g.g[u]) {",
+			"      auto& [_, v, w] = g.edges[id];",
+			"      if (dist[v] > dist[u] + w) {",
+			"        dist[v] = dist[u] + w;",
+			"        if (v == src) return {}",
+			"        if (!mark[v]) {",
+			"          q.push(v);",
+			"          mark[v] = true;",
+			"          if (++cnt[v] > g.n) {",
+			"            return {};",
+			"          }",
+			"        }",
+			"      }",
+			"    }",
+			"  }",
+			"  return dist;",
+			"}",
+			"",
+			""
+		],
+		"description": "CP"
+	}
+}

@@ -1,0 +1,23 @@
+{
+	"CP": {
+		"prefix": "kmp",
+		"body": [
+			"template<typename T>",
+			"vector<int> kmp_table(const T& s) {",
+			"  int n = (int) s.size();",
+			"  vector<int> pi(n);",
+			"  for (int i = 1; i < n; i++) {",
+			"    int len = pi[i - 1];",
+			"    while (len > 0 && s[len] != s[i]) {",
+			"      len = pi[len - 1];",
+			"    }",
+			"    pi[i] = len + (s[len] == s[i]);",
+			"  }",
+			"  return pi;",
+			"}",
+			"",
+			""
+		],
+		"description": "CP"
+	}
+}

@@ -1,0 +1,35 @@
+{
+	"CP": {
+		"prefix": "convex_hull",
+		"body": [
+			"vector<point> convex_hull(vector<point> v) {",
+			"  sort(v.begin(), v.end(), [&](const auto& a, const auto& b) {",
+			"    return a.real() ==  b.real() ? a.imag() < b.imag() : a.real() < b.real();",
+			"  });",
+			"  v.erase(unique(v.begin(), v.end()), v.end());",
+			"  int n = (int) v.size();",
+			"  if (n == 1) {",
+			"    return v;",
+			"  }",
+			"  assert(n > 0);",
+			"  vector<point> ret;",
+			"  for (int tries = 0, i = 0, m = 1; tries < 2; tries++, i = n - 1) {",
+			"    while (tries ? i >= 0 : i < n) {",
+			"      int j = (int) ret.size() - 1;",
+			"      while (j >= m && (conj(ret[j] - ret[j - 1]) * (v[i] - ret[j])).imag() <= 0) {",
+			"        j--, ret.pop_back();",
+			"      }",
+			"      ret.push_back(v[i]);",
+			"      tries ? i-- : i++;",
+			"    }",
+			"    m = (int) ret.size();",
+			"    ret.pop_back();",
+			"  }",
+			"  return ret;",
+			"}",
+			"",
+			""
+		],
+		"description": "CP"
+	}
+}

@@ -1,0 +1,11 @@
+{
+	"CP": {
+		"prefix": "read_file",
+		"body": [
+			"#ifdef LOCAL",
+			"assert(freopen(\"in.txt\", \"r\", stdin));",
+			"#endif"
+		],
+		"description": "CP"
+	}
+}

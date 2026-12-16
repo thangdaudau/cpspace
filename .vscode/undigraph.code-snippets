@@ -1,0 +1,27 @@
+{
+	"CP": {
+		"prefix": "undigraph",
+		"body": [
+			"template<typename T>",
+			"class undigraph : public graph<T> {",
+			"  public:",
+			"    using graph<T>::n;",
+			"    using graph<T>::edges;",
+			"    using graph<T>::g;",
+			"    ",
+			"    undigraph(int _n) : graph<T>(_n) {}",
+			"    ",
+			"    int add(int u, int v, T w = 1) {",
+			"      int id = edges.size();",
+			"      g[u].push_back(id);",
+			"      g[v].push_back(id);",
+			"      edges.emplace_back(u, v, w);",
+			"      return id;",
+			"    }",
+			"};",
+			"",
+			""
+		],
+		"description": "CP"
+	}
+}

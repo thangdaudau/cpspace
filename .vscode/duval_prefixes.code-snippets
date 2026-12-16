@@ -1,0 +1,39 @@
+{
+	"CP": {
+		"prefix": "duval_prefixes",
+		"body": [
+			"template<typename T>",
+			"vector<int> duval_prefixes(const T& s) {",
+			"  int n = (int) s.size();",
+			"  vector<int> z = z_function(s);",
+			"  vector<int> ans(n, -1);",
+			"  int i = ans[0] = 0;",
+			"  while (i < n) {",
+			"    int j = i, k = i;",
+			"    while (j < n) {",
+			"      if (ans[j] == -1) {",
+			"        if (k + z[k] <= j && s[k + z[k]] > s[z[k]]) {",
+			"          int shift = (j - i) / (j + 1 - k) * (j + 1 - k);",
+			"          ans[j] = ans[j - shift] + shift;",
+			"        }",
+			"        else {",
+			"          ans[j] = i;",
+			"        }",
+			"      }",
+			"      if (s[k] > s[++j]) {",
+			"        break;",
+			"      }",
+			"      s[k] < s[j] ? k = i : k++;",
+			"    }",
+			"    while (i <= k) {",
+			"        i += j - k;",
+			"    }",
+			"  }",
+			"  return ans;",
+			"}",
+			"",
+			""
+		],
+		"description": "CP"
+	}
+}

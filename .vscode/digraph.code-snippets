@@ -1,0 +1,34 @@
+{
+	"CP": {
+		"prefix": "digraph",
+		"body": [
+			"template<typename T> ",
+			"class digraph : public graph<T> {",
+			"  public:",
+			"    using graph<T>::n;",
+			"    using graph<T>::edges;",
+			"    using graph<T>::g;",
+			"    ",
+			"    digraph(int _n) : graph<T>(_n) {}",
+			"    ",
+			"    int add(int u, int v, T w = 1) {",
+			"      int id = (int)edges.size();",
+			"      g[u].push_back(id);",
+			"      edges.emplace_back(u, v, w);",
+			"      return id;",
+			"    }",
+			"",
+			"    digraph<T> reverse() const {",
+			"      digraph<T> res(n);",
+			"      for (const auto& [from, to, cost] : edges) {",
+			"        res.add(to, from, cost);",
+			"      }",
+			"      return res;",
+			"    }",
+			"};",
+			"",
+			""
+		],
+		"description": "CP"
+	}
+}

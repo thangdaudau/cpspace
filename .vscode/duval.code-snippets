@@ -1,0 +1,27 @@
+{
+	"CP": {
+		"prefix": "duval",
+		"body": [
+			"template<typename T>",
+			"int duval(const T& s) {",
+			"  int n = (int) s.size();",
+			"  int ans = 0, i = 0;",
+			"  while (i < n) {",
+			"    ans = i;",
+			"    int j = i + 1, k = i;",
+			"    while (j < (n << 1) && s[k % n] <= s[j % n]) {",
+			"      s[k % n] < s[j % n] ? k = i : k++;",
+			"      j++;",
+			"    }",
+			"    while (i <= k) {",
+			"      i += j - k;",
+			"    }",
+			"  }",
+			"  return ans; ",
+			"}",
+			"",
+			""
+		],
+		"description": "CP"
+	}
+}

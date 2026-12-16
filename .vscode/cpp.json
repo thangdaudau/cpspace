@@ -1,0 +1,23 @@
+{
+	"CP": {
+		"prefix": "CP",
+		"body": [
+			"#ifdef LOCAL",
+			"#include <pch.h>",
+			"#include <debug>",
+			"#else",
+			"#include <bits/stdc++.h>",
+			"#define debug(...)",
+			"#endif",
+			"",
+			"#define peapea main",
+			"",
+			"",
+			"int peapea() {",
+			"  $0",
+			"  return 0;",
+			"}"
+		],
+		"description": "CP"
+	}
+}

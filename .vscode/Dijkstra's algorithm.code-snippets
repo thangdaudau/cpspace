@@ -1,0 +1,32 @@
+{
+	"CP": {
+		"prefix": "dijkstra",
+		"body": [
+			"template<typename T> ",
+			"vector<T> dijkstra(const graph<T>& g, int src) {",
+			"  const T inf = numeric_limits<T>::max() / 2;",
+			"  vector<T> dist(g.n, inf);",
+			"  priority_queue<pair<T, int>, vector<pair<T, int>>, greater<pair<T, int>>> pq;",
+			"  pq.emplace(dist[src] = 0, src);",
+			"  while (!pq.empty()) {",
+			"    auto [cost, from] = pq.top();",
+			"    pq.pop();",
+			"    if (cost != dist[from]) {",
+			"      continue;",
+			"    }",
+			"    for (const int& id : g.g[from]) {",
+			"      const auto& [u, v, w] = g.edges[id];",
+			"      int to = from ^ u ^ v;",
+			"      if (dist[from] + w < dist[to]) {",
+			"        pq.emplace(dist[to] = dist[from] + w, to);",
+			"      }",
+			"    }",
+			"  }",
+			"  return dist;",
+			"}",
+			"",
+			""
+		],
+		"description": "CP"
+	}
+}

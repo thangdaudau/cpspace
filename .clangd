@@ -1,0 +1,19 @@
+CompileFlags:
+  Add:
+    - -isystem/home/peapea/CppPlace/include
+    - -std=c++26
+    - -DLOCAL
+    - -D_GLIBCXX_DEBUG
+    - -D_GLIBCXX_DEBUG_PEDANTIC
+    # Cờ cảnh báo của Makefile mà clang hiểu (bỏ các cờ chỉ gcc có).
+    # -Wconversion của clang gộp cả -Wsign-conversion, tắt đi cho giống gcc.
+    - -Werror
+    - -Wall
+    - -Wextra
+    - -Wshadow
+    - -Wconversion
+    - -Wno-sign-conversion
+    - -Wvla
+    - -Wformat=2
+    - -Wfloat-equal
+    - -Wnull-dereference

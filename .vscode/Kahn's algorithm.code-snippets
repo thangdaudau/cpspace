@@ -1,0 +1,37 @@
+{
+	"CP": {
+		"prefix": "kahn",
+		"body": [
+			"template<typename T>",
+			"vector<int> kahn(const digraph<T>& g) {",
+			"    vector<int> indeg(g.n);",
+			"    for (const auto& [u, v, _] : g.edges) {",
+			"        ++indeg[v];",
+			"    }",
+			"    vector<int> res;",
+			"    queue<int> q;",
+			"    for (int u = 0; u < g.n; u++) {",
+			"        if (indeg[u] == 0) {",
+			"            res.push_back(u);",
+			"            q.push(u);",
+			"        }",
+			"    }",
+			"    while (!q.empty()) {",
+			"        int u = q.front();",
+			"        q.pop();",
+			"        for (const auto& id : g.g[u]) {",
+			"            auto& [_, v, __] = g.edges[id];",
+			"            if (--indeg[v] == 0) {",
+			"                res.push_back(v);",
+			"                q.push(v);",
+			"            }",
+			"        }",
+			"    }",
+			"    return res.size() == g.n ? res : vector<int>();",
+			"}",
+			"",
+			""
+		],
+		"description": "CP"
+	}
+}

@@ -1,0 +1,15 @@
+{
+    "C_Cpp.errorSquiggles": "disabled",
+    "C_Cpp.default.compilerPath": "/usr/bin/g++",
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "files.associations": {
+        ".clangd": "yaml"
+    },
+    "remote.autoForwardPorts": false,
+    "editor.tabSize": 2,
+    "cph-ng.problem.problemFilePath": "${workspace}/bin/${relativeDirname}/${basename}.bin",
+    "cph-ng.languages.cppCompilerArgs": "-O2 -std=c++26 -DLOCAL -isystem /home/peapea/CppPlace/include -Werror -Wall -Wextra -Wshadow -Wconversion -Wvla -Wformat=2 -Wfloat-equal -Wlogical-op -Wshift-overflow=2 -Wduplicated-cond -Wduplicated-branches -Wnull-dereference -D_GLIBCXX_DEBUG -D_GLIBCXX_DEBUG_PEDANTIC -fsanitize=address,undefined -fno-sanitize-recover=all",
+    "cph-ng.companion.confirmSubmit": false,
+    "cph-ng.sidebar.showAcGif": false,
+    "cph-ng.sidebar.showOobe": false,
+}

@@ -1,0 +1,31 @@
+{
+	"CP": {
+		"prefix": "min_cut",
+		"body": [
+			"template<typename T>",
+			"vector<pair<int, int>> min_cut(const flow_network<T>& g, int s, int t) {",
+			"    auto rg = dinitz(g, s, t);",
+			"    vector<pair<int, int>> cut;",
+			"    vector<int> vis(rg.n);",
+			"    auto dfs = [&](auto&& self, int u) -> void {",
+			"        vis[u] = true;",
+			"        for (const int& id : rg.g[u]) {",
+			"            auto& [_, v, __] = rg.edges[id];",
+			"            auto& [cap, flow] = rg.flows[id];",
+			"            if (cap > flow && !vis[v]) {",
+			"                self(self, v);",
+			"            }",
+			"        }",
+			"    };",
+			"    dfs(dfs, s);",
+			"    for (const auto& [u, v, _] : g.edges) {",
+			"        if (vis[u] && !vis[v]) {",
+			"            cut.emplace_back(u, v);",
+			"        }",
+			"    }",
+			"    return cut;",
+			"}"
+		],
+		"description": "CP"
+	}
+}

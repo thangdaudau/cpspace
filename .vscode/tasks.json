@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Make: Run Current File",
+      "type": "shell",
+      "command": "make run ${relativeFile}",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Make: Expand Current CPP",
+      "type": "shell",
+      "command": "make expand ${relativeFile}",
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Make: Clean Workspace",
+      "type": "shell",
+      "command": "make clean",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Make: Build PCH",
+      "type": "shell",
+      "command": "make pch",
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}

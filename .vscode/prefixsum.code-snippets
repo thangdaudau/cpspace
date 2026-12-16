@@ -1,0 +1,19 @@
+{
+	"CP": {
+		"prefix": "prefixsum",
+		"body": [
+			"template<typename T>",
+			"auto prefixsum(vector<T> a) {",
+			"  a.insert(a.begin(), T(0));",
+			"  partial_sum(a.begin(), a.end(), a.begin());",
+			"  return [a = std::move(a)](int from, int to) {",
+			"    assert(0 <= from && from <= to && to <= int(a.size()));",
+			"    return a[to] - a[from];",
+			"  };",
+			"}",
+			"",
+			""
+		],
+		"description": "CP"
+	}
+}

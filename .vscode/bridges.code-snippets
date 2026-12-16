@@ -1,0 +1,41 @@
+{
+	"CP": {
+		"prefix": "bridges",
+		"body": [
+			"template<typename T>",
+			"std::vector<bool> find_bridges(const undigraph<T>& g) {",
+			"  std::vector<bool> bridge(g.edges.size());",
+			"  std::vector<int> pos(g.n);",
+			"  std::vector<int> low(g.n);",
+			"  int Time = 0;",
+			"  auto dfs = [&](auto&& self, int u, int p = -1) -> void {",
+			"    pos[u] = low[u] = ++Time;",
+			"    for (const int& id : g.g[u]) {",
+			"      auto& [from, to, _] = g.edges[id];",
+			"      int v = from ^ to ^ u;",
+			"      if (v == p) {",
+			"        continue;",
+			"      }",
+			"      if (pos[v] == 0) {",
+			"        self(self, v, u);",
+			"        low[u] = std::min(low[u], low[v]);",
+			"        if (low[v] > pos[u]) {",
+			"          bridge[id] = true;",
+			"        }",
+			"      }",
+			"      else {",
+			"        low[u] = std::min(low[u], pos[v]);",
+			"      }",
+			"    }",
+			"  };",
+			"  for (int i = 0; i < g.n; i++) {",
+			"    pos[i] == 0 ? dfs(dfs, i) : void();",
+			"  }",
+			"  return bridge;",
+			"}",
+			"",
+			""
+		],
+		"description": "CP"
+	}
+}

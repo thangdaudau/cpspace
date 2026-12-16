@@ -1,0 +1,9 @@
+{
+	"CP": {
+		"prefix": "rall",
+		"body": [
+			"$1.rbegin(), $1.rend()$0",
+		],
+		"description": "CP"
+	}
+}

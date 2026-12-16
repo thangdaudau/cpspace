@@ -1,0 +1,12 @@
+# Header biên dịch sẵn (~137 MB), tạo lại bằng `make pch`
+*.gch
+
+# Binary build ra
+bin/*
+!bin/.gitkeep
+
+# File bài làm tạm ở thư mục gốc (`make clean` xoá)
+/*.cpp
+/*.py
+
+.claude/

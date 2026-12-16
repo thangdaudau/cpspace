@@ -1,0 +1,24 @@
+{
+	"CP": {
+		"prefix": "binary_search :V - now use std::ranges::partition_point(std::views::iota, f) instead",
+		"body": [
+			"template<typename T, typename F>",
+			"T find_first(T first, T last, F f) { // 0 0 0 0 0 0 0 [1] 1 1 1 1 1 1 1",
+			"  assert(first < last);",
+			"  while (first < last) {",
+			"    T mid = first + ((last - first) >> 1);",
+			"    f(mid) ? last = mid : first = mid + 1;",
+			"  }",
+			"  return first;",
+			"}",
+			"",
+			"template<typename T, typename F>",
+			"T find_last(T first, T last, F f) { // 1 1 1 1 1 1 1 [1] 0 0 0 0 0 0 0",
+			"  return find_first(first, last, [&](T e) { return !f(e); }) - 1;",
+			"}",
+			"",
+			""
+		],
+		"description": "CP"
+	}
+}

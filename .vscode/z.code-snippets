@@ -1,0 +1,27 @@
+{
+	"CP": {
+		"prefix": "z_function",
+		"body": [
+			"template<typename T>",
+			"std::vector<int> z_function(const T& s) {",
+			"  int n = (int) s.size();",
+			"  std::vector<int> z(n);",
+			"  z[0] = n;",
+			"  for (int l = 0, r = 1, i = 1; i < n; i++) {",
+			"    z[i] = i >= r ? 0 : std::min(z[i - l], r - i);",
+			"    while (i + z[i] < n && s[z[i]] == s[i + z[i]]) {",
+			"      z[i]++;",
+			"    }",
+			"    if (i + z[i] > r) {",
+			"      l = i;",
+			"      r = i + z[i];",
+			"    }",
+			"  }",
+			"  return z;",
+			"}",
+			"",
+			""
+		],
+		"description": "CP"
+	}
+}

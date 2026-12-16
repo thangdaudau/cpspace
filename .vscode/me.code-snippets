@@ -1,0 +1,15 @@
+{
+	"CP": {
+		"prefix": "me",
+		"body": [
+			"namespace me {",
+			"using namespace std;",
+			"",
+			"$0",
+			"} // namespace me",
+			"",
+			""
+		],
+		"description": "CP"
+}
+}
