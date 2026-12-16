@@ -52,6 +52,10 @@ VS Code task mặc định của nhóm test (`Make: Run Current File`) gọi `ma
 - `pch.h` tắt LeakSanitizer (dò rò bộ nhớ) qua `__asan_default_options`, nên code `new` mà không `delete` không bị báo lỗi.
 - clangd chỉ nhận các cờ cảnh báo mà clang có, thêm `-Wno-sign-conversion` vì `-Wconversion` của clang bao gồm cả cảnh báo đổi dấu.
 
+## IntelliSense
+
+Gợi ý code, nhảy tới định nghĩa và báo lỗi trong editor do clangd đảm nhận, vì nó nhanh hơn IntelliSense của extension C/C++ (Microsoft). `.vscode/settings.json` tắt IntelliSense và gạch lỗi của extension C/C++ (`C_Cpp.intelliSenseEngine`, `C_Cpp.errorSquiggles` đặt `disabled`). clangd lấy cờ từ `.clangd`.
+
 ## Template bài
 
 Snippet `CP` tạo khung bài:
