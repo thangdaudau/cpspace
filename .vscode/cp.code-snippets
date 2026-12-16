@@ -1,6 +1,7 @@
 {
 	"CP": {
 		"prefix": "CP",
+		"scope": "cpp",
 		"body": [
 			"#ifdef LOCAL",
 			"#include <pch.h>",
