@@ -3,10 +3,10 @@
 		"prefix": "duval_prefixes",
 		"body": [
 			"template<typename T>",
-			"vector<int> duval_prefixes(const T& s) {",
+			"std::vector<int> duval_prefixes(const T& s) {",
 			"  int n = (int) s.size();",
-			"  vector<int> z = z_function(s);",
-			"  vector<int> ans(n, -1);",
+			"  std::vector<int> z = z_function(s);",
+			"  std::vector<int> ans(n, -1);",
 			"  int i = ans[0] = 0;",
 			"  while (i < n) {",
 			"    int j = i, k = i;",

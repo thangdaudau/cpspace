@@ -5,7 +5,7 @@
 			"template <typename T>",
 			"class fenwick2D {",
 			"  public:",
-			"  vector<vector<T>> fenw;",
+			"  std::vector<std::vector<T>> fenw;",
 			"  int n, m;",
 			"",
 			"  fenwick2D(int _n, int _m) : n(_n), m(_m) {",

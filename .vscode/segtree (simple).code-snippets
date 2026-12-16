@@ -4,7 +4,7 @@
 		"body": [
 			"template<typename node>",
 			"struct segment_tree {",
-			"  vector<node> tree;",
+			"  std::vector<node> tree;",
 			"  int n;",
 			"",
 			"  segment_tree(int _n) {",
